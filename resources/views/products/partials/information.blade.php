@@ -11,6 +11,11 @@
     </div>
 
     <div class="col-md-3 mb-3">
+        <label class="form-label">Product Name (Arabic)</label>
+        <input id="ar_name" name="ar_name" type="text" class="form-control"
+            value="{{ $product ? $product->ar_name : '' }}">
+    </div>
+    <div class="col-md-3 mb-3">
         <label class="form-label">Product Name</label>
         <input id="product_name" name="product_name" type="text" class="form-control"
             value="{{ $product ? $product->name : '' }}">

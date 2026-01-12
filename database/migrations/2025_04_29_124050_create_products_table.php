@@ -13,6 +13,7 @@ return new class extends Migration
     {
         Schema::create('products', function (Blueprint $table) {
             $table->id();
+            $table->string('ar_name')->nullable();
             $table->string('name')->nullable();
             $table->string('product_type', 50)->nullable();
             $table->string('variation_type', 50)->nullable();

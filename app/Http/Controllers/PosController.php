@@ -385,10 +385,10 @@ class PosController extends Controller
 
         $data [] = [
             'name' => 'Subtotal',
-            'value' => $order->subtotal_before_discount,
+            'value' => $order->subtotal_before_discount ?? null,
         ];
         //discount
-        if($order->discount_amount > 0)
+        if(($order?->discount_amount ?? 0 ) > 0 )
         {
             $label = $order->discount_type === 'percentage'
             ? 'Discount (' . $order->discount_amount . '%)'
@@ -400,7 +400,7 @@ class PosController extends Controller
             ];
         }
         //tax
-        if($order->tax_amount > 0)
+        if(($order->tax_amount ?? 0 ) > 0 )
         {
             $label = $order->tax_type === 'inclusive'
             ? __('file.Tax') . ' (Incl. ' . number_format($order->tax_value) . '%)'

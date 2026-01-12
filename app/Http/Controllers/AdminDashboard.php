@@ -51,6 +51,7 @@ class AdminDashboard extends Controller
 
     private function cashAndBankSummary()
     {
+        $cashAndBankSummary = []; // ✅ initialize
         $cashBankCard = DB::table('chart_of_accounts')
             ->select('id','name','category')
             ->whereIn('category',['cash','bank','card'])

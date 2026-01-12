@@ -14,6 +14,7 @@ class ProductService
     public function validateRequest($data)
     {
         $validator = Validator::make($data, [
+            'ar_name' => 'required',
             'product_name' => 'required',
             'product_type' => 'required',
             'barcode.*' => 'required|min:5|max:5',
@@ -34,6 +35,7 @@ class ProductService
     public function createOrUpdateProduct(Request $request, $id = null)
     {
         $data = [
+            'ar_name' => $request->ar_name,
             'name' => $request->product_name,
             'product_type' => $request->product_type,
             'variation_type' => $request->variation_type,

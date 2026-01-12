@@ -26,6 +26,7 @@
     function addRowsVariationTable(values, isSingleProduct = false, isEditable = false) {
         // Get the table body element
         let tableBody = $('#variant-table tbody');
+        let arProductName = $('#ar_name').val();
         let productName = $('#product_name').val();
 
         // Loop through the values and append them to the table
@@ -169,6 +170,18 @@
         }
     }
 
+    $(document).on('change', '#ar_name, .variant-size', function() {
+        let arProductName = $('#ar_name').val();
+        let isSingleProduct = $('#single-product-radio').is(':checked');
+
+        // Loop through each variant row and generate barcode
+        $('.variant-size').each(function() {
+            let variantName = $(this).val();
+            let variantBarcodeInput = $(this).closest('tr').find('.variant-name');
+            let generatedBarcode = isSingleProduct ? arProductName : arProductName + '-' + variantName;
+            variantBarcodeInput.val(generatedBarcode);
+        });
+    });
     $(document).on('change', '#product_name, .variant-size', function() {
         let productName = $('#product_name').val();
         let isSingleProduct = $('#single-product-radio').is(':checked');
