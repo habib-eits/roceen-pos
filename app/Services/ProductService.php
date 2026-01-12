@@ -15,6 +15,7 @@ class ProductService
     {
         $validator = Validator::make($data, [
             'product_name' => 'required',
+            'product_ar_name' => 'required',
             'product_type' => 'required',
             'barcode.*' => 'required|min:5|max:5',
             'selling_price.*' => 'required|min:0.01',
@@ -35,6 +36,7 @@ class ProductService
     {
         $data = [
             'name' => $request->product_name,
+            'ar_name' => $request->product_ar_name,
             'product_type' => $request->product_type,
             'variation_type' => $request->variation_type,
             
@@ -80,7 +82,8 @@ class ProductService
                 'product_id' => $product->id,
                 'product_type' => $product->product_type,
                 'size' => $request->size[$i],
-                'name' => $request->name[$i], 
+                'name' => $request->name[$i],
+                'ar_name' => $request->ar_name[$i],
                 'barcode' => $request->barcode[$i], 
                 'selling_price' => $request->selling_price[$i],
                 'purchase_price' => $request->purchase_price[$i],

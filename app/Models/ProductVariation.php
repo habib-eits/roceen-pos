@@ -12,6 +12,7 @@ class ProductVariation extends Model
 
     protected $fillable = [
         'name',
+        'ar_name',
         'size',
         'product_type',
 

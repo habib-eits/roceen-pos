@@ -17,6 +17,12 @@
     </div>
 
     <div class="col-md-3 mb-3">
+        <label class="form-label">Arabic Name</label>
+        <input id="product_ar_name" name="product_ar_name" type="text" class="form-control"
+            value="{{ $product ? $product->ar_name : '' }}">
+    </div>
+
+    <div class="col-md-3 mb-3">
         <label class="form-label">Category</label>
         <select name="category_id" class="select2 form-select" style="width:100%">
             <option value="">Choose...</option>

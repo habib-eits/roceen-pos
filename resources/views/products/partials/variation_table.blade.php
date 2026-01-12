@@ -5,6 +5,7 @@
             <th class="text-center border toggle-visibility"></th>
             <th class="text-center border toggle-visibility">Variaiton</th>
             <th class="text-center border">Name </th>
+            <th class="text-center border">Arabic Name </th>
             <th class="text-center border">Barcode </th>
             <th class="text-center border">Purchase Price</th>
             <th class="text-center border">selling Price</th>
@@ -32,6 +33,11 @@
                     <td class="border">
                         <div class="add-product">
                             <input type="text" class="form-control variant-name"  name="name[]" value="{{ $variation->name }}" placeholder="" readonly>
+                        </div>
+                    </td>
+                    <td class="border">
+                        <div class="add-product">
+                            <input type="text" class="form-control variant-ar-name"  name="ar_name[]" value="{{ $variation->ar_name ?? '' }}" placeholder="" readonly>
                         </div>
                     </td>
                     <td class="border">

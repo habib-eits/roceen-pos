@@ -3,287 +3,147 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta http-equiv="X-UA-Compatible" content="ie=edge">
-    <title>Pos Invoice</title>
-    <style>
-        * {
-            font-size: 10px;
-            /* font-family: monospace; Use a monospaced font */
-            font-family: 'Ubuntu', sans-serif;
-            margin: 0;
-            padding: 0;
-            line-height: 24px;
+    <title>Tax Invoice</title>
 
-        }
+    <link rel="stylesheet" href="{{ asset('assets/css/print-invoice.css') }}">
 
-        .container {
-            width: 70mm;
-            /* Standard thermal paper width */
-            margin: 0 auto;
-            padding: 5px;
-        }
-
-        .header {
-            margin-top: 0px;
-            text-align: center;
-        }
-
-        .header div {
-            font-size: 14px;
-            line-height: 20px;
-            font-weight: bold;
-        }
-
-        .header img {
-            width: 270px;
-            height: auto;
-        }
-
-        .title {
-            font-size: 12px;
-            font-weight: bold;
-            margin-bottom: 5px;
-        }
-
-        .date {
-            font-size: 10px;
-            margin-bottom: 5px;
-        }
-
-        .divider {
-            border-top: 1px dashed #000;
-        }
-
-
-        .register-table {
-            width: 100%;
-            border-collapse: collapse;
-            margin-top: 10px;
-            border: 1px solid black;
-            border-bottom: 1px dashed black;
-        }
-
-        .register-table th,
-        .register-table td {
-            /* border: 1px solid #000; */
-            padding: 3px;
-            font-size: 10px;
-        }
-
-        .register-table th {
-            background-color: #f0f0f0;
-        }
-
-        @media print {
-            .hidden-print {
-                display: none !important;
-            }
-
-            @page {
-                size: 70mm auto;
-                /* Width 80mm, height auto */
-
-            }
-        }
-    </style>
-    <style>
-        .summary-table {
-            width: 100%;
-            margin-bottom: 10px;
-
-        }
-
-        .summary-table tr td {
-            padding: 1px 0;
-        }
-
-        .summary-table tr td:first-child {
-            text-align: left;
-        }
-
-        .summary-table tr td:last-child {
-            text-align: right;
-        }
-
-        .description {
-            font-size: 7px;
-        }
-
-        .contact {
-            margin-top: 7px;
-            margin-bottom: 10px;
-        }
-
-        .whatsapp-logo {
-            height: 16px;
-            vertical-align: middle;
-            margin-right: 5px;
-            margin-top: 5px;
-        }
-
-        .summary-information {
-            font-weight: bold;
-            line-height: 14px;
-
-        }
-    </style>
 </head>
 
 <body>
-    <div class="header">
-        @if($company->logo)
-        <img src="{{ asset('company/'.$company->logo) }}" alt="Logo">
-        {{-- @if ($invoiceHeader)
-            @foreach ($invoiceHeader as $row)
-                <div>{{ $row['value'] }}</div>
-            @endforeach
-        @endif --}}
+    <div class="receipt-container">
 
-        @else
-        <div style="font-size:40px ;padding:10px">{{ $company->name ?? '' }}</div>
+        {{-- HEADER --}}
+        <div class="header">
+            @if ($company->logo)
+                <img src="{{ asset('company/' . $company->logo) }}" alt="Logo">
+            @else
+                <div class="store-name">{{ $company->name }}</div> 
+            @endif
 
-        @endif
-    </div>
-    <div class="container">
+            <div class="store-name">ROCEEN - DALMA MALL</div>
+            <div class="invoice-title">TAX INVOICE</div>
+        </div>
 
+        {{-- HEADER INFO --}}
+        <div class="header-row">
+            <div class="en">RECEIPT # {{ $order->invoice_no }}</div>
+            <div class="ar">رقم الإيصال</div>
+        </div>
 
-        <div class="divider"></div>
+        <div class="header-row">
+            <div class="en">DATE: {{ date('d/m/Y', strtotime($order->date)) }}</div>
+            <div class="ar">{{ date('d/m/Y', strtotime($order->date)) }}</div>
+        </div>
 
-        <table class="summary-table">
-            <thead>
-                <tr>
-                    <td></td>
-                    <td></td>
-                    <td></td>
-                    <td></td>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td>Invoice No:</td>
-                    <td style="text-align: left">{{ $order->invoice_no }}</td>
+        <div class="header-row">
+            <div class="en">SALES MAN / {{ Auth::user()->name ?? '-' }}</div>
+            <div class="ar">اسم الموظف</div>
+        </div>
 
-                    <td style="text-align: right">Date:</td>
-                    <td>{{ date('d/m/Y', strtotime($order->date)) }}</td>
-                </tr>
-                <tr>
-
-                </tr>
-                <tr>
-                    <td>Customer:</td>
-                    <td style="text-align: left">{{ $order->party->business_name ?? '-' }}</td>
-                       
-                    
-                    <td style="text-align: right">Phone No</td>
-                    <td>{{ $order->party->mobile ?? '' }}</td>
-                </tr>
-
-                <tr>
-                    <td colspan="4" style="text-align: left">Address: {{ $order->party->shipping_address ?? '-' }}
-                    </td>
-                </tr>
-            </tbody>
-        </table>
-
-        <div class="divider"></div>
-
-        <table class="register-table">
-            <tr>
-                <th style="text-align:left">#</th>
-                <th style="text-align:left">Item</th>
-                <th>{{ __('file.Qty') }}</th>
-                <th>Rate</th>
-                <th>Dis.</th>
-                <th>Total</th>
-            </tr>
-            @foreach ($order->details as $detail)
-                <tr>
-                    <td>{{ $loop->iteration }}</td>
-                    <td>
-                        {{ $detail->productVariation->name }}
-                        <div class="description">{{ $detail->productVariation->product->description ?? '' }}</div>
-                    </td>
-                    <td style="text-align:center">{{ number_format($detail->quantity, 3) }}</td>
-                    <td style="text-align:right">{{ $detail->unit_price }}</td>
-
-
-
-                    <td style="text-align:center">
-
-                        @if ($detail->discount_value > 0)
-                            {{ $detail->discount_type == 'percentage'
-                                ? number_format($detail->discount_value) . '%'
-                                : number_format($detail->discount_value) }}
-                        @else
-                            -
-                        @endif
-
-
-                    </td>
-                    <td style="text-align:right">{{ $detail->grand_total }}</td>
-                </tr>
-            @endforeach
-        </table>
-
-
-        <table class="summary-table" style="border: 1px solid black;border-top: none">
-            @foreach ($data as $row)
-                <tr>
-                    <td class="summary-information">{{ $row['name'] }}</td>
-                    <td class="summary-information">{{ $row['value'] }}</td>
-                </tr>
-            @endforeach
-
-            <tr>
-                <td class="summary-information">Total</td>
-                <td class="summary-information">{{ $order->grand_total }}</td>
-            </tr>
-
-        </table>
-        <div class="divider"></div>
-
-        {{-- <table>
-            <tr>
-                <td style="width:5%"><img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="WhatsApp" class="whatsapp-logo"></td>
-                <td style="width:45%">WhatsApp: 055 5511 375</td>
-                <td style="width:50%; text-align:right">Land Line: 04 5521 584</td>
-            </tr>
-        </table> --}}
-
-
-
-
-        <strong>
-            <div style="text-align: center; font-size: 13px; margin-top: 10px;margin-bottom: 5px;">
-                *** Thank you for your business ***
+        <div class="header-row" style="font-weight:bold;">
+            <div class="en inline-icon">
+                INVOICE DETAILS
+                <img src="{{ asset('assets/images/logo/currency-logo.png') }}">
             </div>
-        </strong>
-        <br><br><br>
-        <hr>
+            <div class="ar">تفاصيل الفاتورة</div>
+        </div>
 
+        <div class="divider"></div>
 
+        {{-- ITEMS --}}
+        @foreach ($order->details as $detail)
+            <div class="invoice-row">
+                <div class="col-desc">
+                    {{ $detail->productVariation->name }} - {{ $detail->productVariation->ar_name }}
+                </div>
 
+                <div class="col-amount">
+                    <span class="amount-wrap">
+                        <img src="{{ asset('assets/images/logo/currency-logo.png') }}" alt="AED">
+                        <span class="amount-text">{{ number_format($detail->grand_total, 2) }}</span>
+                    </span>
+                </div>
 
+                <div class="col-urdu">
+                    الصنف {{ number_format($detail->grand_total, 2) }}
+                </div>
+            </div>
+        @endforeach
 
+        {{-- TOTALS --}}
+        <div class="totals-section">
+            <div class="invoice-row">
+                <div class="col-desc">TOTAL BEFORE VAT:</div>
+                <div class="col-amount">
+                    <span class="amount-wrap">
+                        <img src="{{ asset('assets/images/logo/currency-logo.png') }}" alt="AED">
+                        <span
+                            class="amount-text">{{ number_format($order->subtotal ?? $order->grand_total / 1.05, 2) }}</span>
+                    </span>
+                </div>
+                <div class="col-urdu">الإجمالي قبل الضريبة</div>
+            </div>
+
+            <div class="invoice-row">
+                <div class="col-desc">TOTAL VAT:</div>
+                <div class="col-amount">
+                    <span class="amount-wrap">
+                        <img src="{{ asset('assets/images/logo/currency-logo.png') }}" alt="AED">
+                        <span
+                            class="amount-text">{{ number_format($order->vat_amount ?? $order->grand_total - $order->grand_total / 1.05, 2) }}</span>
+                    </span>
+                </div>
+                <div class="col-urdu">ضريبة القيمة المضافة</div>
+            </div>
+
+            <div class="invoice-row" style="font-weight:bold;">
+                <div class="col-desc">TOTAL AMOUNT DUE:</div>
+                <div class="col-amount">
+                    <span class="amount-wrap">
+                        <img src="{{ asset('assets/images/logo/currency-logo.png') }}" alt="AED">
+                        <span class="amount-text">{{ number_format($order->grand_total, 2) }}</span>
+                    </span>
+                </div>
+
+                <div class="col-urdu">الإجمالي بعد الضريبة</div>
+            </div>
+        </div>
+
+        <div class="divider"></div>
+
+        {{-- PAYMENT --}}
+        <div class="payment-section">
+            <div class="invoice-row payment-title">
+                <div class="col-desc">PAYMENT OPTION / CARD</div>
+                <div class="col-urdu">طريقة الدفع: بطاقة</div>
+            </div>
+
+            <div class="invoice-row">
+                <div class="col-desc">CARD NUMBER: **** **** **** 4582</div>
+                <div class="col-urdu">رقم البطاقة: **** **** **** 4582</div>
+            </div>
+        </div>
+
+        {{-- FOOTER --}}
+        <div class="footer">
+            <strong>THANK YOU FOR TRUSTING OUR BRAND</strong>
+
+            <div class="policy">
+                REFUND IS PERMITTED WITHIN 7 DAYS & EXCHANGE WITHIN 14 DAYS OF PURCHASE.
+                FOR DISCOUNTED ITEMS, EXCHANGE IS ALLOWED ONLY WITHIN 5 DAYS, BUT REFUND IS NOT AVAILABLE FOR DISCOUNTED
+                ITEMS.
+                NO EXCHANGE OR REFUND FOR ANY DAMAGED ITEM RESULTING FROM MISUSE. ALL ITEMS INCLUDE VAT.
+            </div>
+
+            <div class="policy ar">
+                يُسمح باسترجاع المشتريات خلال 7 أيام، والاستبدال خلال 14 يومًا من تاريخ الشراء.
+                بالنسبة للبضاعة المخفضة، يُسمح بالاستبدال فقط خلال 5 أيام، ولا يُسمح بالاسترجاع.
+                لا يوجد استرجاع أو استبدال لأي منتج متضرر نتيجة سوء الاستخدام.
+                جميع الأسعار تشمل ضريبة القيمة المضافة.
+            </div>
+        </div>
 
     </div>
 </body>
 
 </html>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-

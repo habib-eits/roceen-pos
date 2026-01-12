@@ -27,6 +27,7 @@
         // Get the table body element
         let tableBody = $('#variant-table tbody');
         let productName = $('#product_name').val();
+        let productArName = $('#product_ar_name').val();
 
         // Loop through the values and append them to the table
         values.forEach(function(value, index) {
@@ -59,6 +60,18 @@
                                 class="form-control variant-name"  
                                 name="name[]" 
                                 value="${isSingleProduct ? productName : productName + '-' + value}" 
+                                placeholder=""  
+                                readonly
+                                >
+                        </div>
+                    </td>
+                    <td class="border">
+                        <div class="add-product">
+                            <input 
+                                type="text" 
+                                class="form-control variant-ar-name"  
+                                name="ar_name[]" 
+                                value="${isSingleProduct ? productArName : productArName + '-' + value}" 
                                 placeholder=""  
                                 readonly
                                 >
@@ -169,16 +182,20 @@
         }
     }
 
-    $(document).on('change', '#product_name, .variant-size', function() {
+    $(document).on('change', '#product_name, #product_ar_name, .variant-size', function() {
         let productName = $('#product_name').val();
+        let productArName = $('#product_ar_name').val();
         let isSingleProduct = $('#single-product-radio').is(':checked');
 
-        // Loop through each variant row and generate barcode
+        // Loop through each variant row and generate name and ar_name
         $('.variant-size').each(function() {
             let variantName = $(this).val();
-            let variantBarcodeInput = $(this).closest('tr').find('.variant-name');
-            let generatedBarcode = isSingleProduct ? productName : productName + '-' + variantName;
-            variantBarcodeInput.val(generatedBarcode);
+            let variantNameInput = $(this).closest('tr').find('.variant-name');
+            let variantArNameInput = $(this).closest('tr').find('.variant-ar-name');
+            let generatedName = isSingleProduct ? productName : productName + '-' + variantName;
+            let generatedArName = isSingleProduct ? productArName : productArName + '-' + variantName;
+            variantNameInput.val(generatedName);
+            variantArNameInput.val(generatedArName);
         });
     });
     /*

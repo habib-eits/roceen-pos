@@ -4,8 +4,18 @@ namespace Database\Seeders;
 
 // use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use App\Models\Product;
-use App\Models\ProductVariation;
 use Illuminate\Database\Seeder;
+use App\Models\ProductVariation;
+use Database\Seeders\Accounting\ChartOfAccountSeeder;
+use Database\Seeders\Accounting\VoucherTypeSeeder;
+use Database\Seeders\Startup\CompanySeeder;
+use Database\Seeders\Startups\TaxSeeder;
+use Database\Seeders\Startups\UnitSeeder;
+use Database\Seeders\Startups\UserSeeder;
+use Database\Seeders\Startups\BrandSeeder;
+use Database\Seeders\Startups\PartySeeder;
+use Database\Seeders\Startups\CategorySeeder;
+use Database\Seeders\Startups\WarehouseSeeder;
 
 class DatabaseSeeder extends Seeder
 {
@@ -20,6 +30,20 @@ class DatabaseSeeder extends Seeder
         //     'name' => 'Test User',
         //     'email' => 'test@example.com',
         // ]);
+        $this->call([
+            BrandSeeder::class,
+            CategorySeeder::class,
+            PartySeeder::class,
+            TaxSeeder::class,
+            UnitSeeder::class,
+            UserSeeder::class,
+            WarehouseSeeder::class,
+            RolesAndPermissionsSeeder::class,
+            CompanySeeder::class,
+            ChartOfAccountSeeder::class,
+            VoucherTypeSeeder::class,
+
+        ]);
 
         $product = Product::create([
             'name' => 'Topside',      
