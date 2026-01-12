@@ -25,7 +25,8 @@ body {
 
 .store-name {
     font-weight: bold;
-    font-size: 18px;
+    /* font-size: 18px; */
+    font-size: 6px;
     margin-top: 5px;
 }
 
@@ -41,7 +42,8 @@ body {
 .invoice-row {
     display: flex;
     align-items: center;
-    font-size: 15px;
+    /* font-size: 15px; */
+    font-size: 6px;
     margin: 6px 0;
 }
 
@@ -82,11 +84,18 @@ body {
     height: 15px;
 }
 
+.col-amount img,
+.inline-icon img {
+    height: 6px; /* match font size or slightly bigger, e.g., 6-8px */
+    width: auto; /* maintain aspect ratio */
+}
+
 /* ---------- HEADER INFO (EN / AR) ---------- */
 .header-row {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    font-size: 15px;
+    /* font-size: 15px; */
+    font-size: 6px;
     margin-bottom: 6px;
 }
 
@@ -150,14 +159,16 @@ body {
 /* ---------- FOOTER ---------- */
 .footer {
     text-align: center;
-    font-size: 13px;
+    /* font-size: 13px; */
+    font-size: 4px;
     margin-top: 20px;
     line-height: 1.6;
 }
 
 .policy {
     margin-top: 10px;
-    font-size: 14px;
+    font-size: 6px;
+    /* font-size: 14px; */
     text-align: justify;
 }
 

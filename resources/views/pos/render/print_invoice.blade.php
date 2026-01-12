@@ -43,7 +43,7 @@
         <div class="header-row" style="font-weight:bold;">
             <div class="en inline-icon">
                 INVOICE DETAILS
-                <img src="{{ asset('assets/images/logo/currency-logo.png') }}">
+                {{-- <img src="{{ asset('assets/images/logo/currency-logo.png') }}"> --}}
             </div>
             <div class="ar">تفاصيل الفاتورة</div>
         </div>
