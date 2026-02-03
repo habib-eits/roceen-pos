@@ -126,7 +126,7 @@
 
         {{-- FOOTER --}}
         <div class="footer">
-            <strong>THANK YOU FOR TRUSTING OUR BRAND</strong>
+            {{-- <strong>THANK YOU FOR TRUSTING OUR BRAND</strong> --}}
 
             <div class="policy">
                 REFUND IS PERMITTED WITHIN 7 DAYS & EXCHANGE WITHIN 14 DAYS OF PURCHASE.
@@ -141,6 +141,7 @@
                 لا يوجد استرجاع أو استبدال لأي منتج متضرر نتيجة سوء الاستخدام.
                 جميع الأسعار تشمل ضريبة القيمة المضافة.
             </div>
+            <strong>{{ $company->invoice_footer_note ?? '' }}</strong>
         </div>
 
     </div>

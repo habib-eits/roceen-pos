@@ -63,6 +63,11 @@
                                             </a>
                                         @endif
                                     </div>
+                                    
+                                    <div class="col-4 mb-3">
+                                        <label class="form-label">Invoice Footer Text</label>
+                                        <textarea type="text" name="invoice_footer_note" class="form-control" placeholder="Enter Invoice Footer Text">{{ $company->invoice_footer_note }}</textarea>
+                                    </div>
                                 
                                 </div>    
                                 

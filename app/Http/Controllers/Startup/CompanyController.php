@@ -35,6 +35,7 @@ class CompanyController extends Controller
         // Validate the request data
         $validator = Validator::make($request->all(), [
             'name' => 'required',
+            'invoice_footer_note' => 'nullable|string',
         ]);
 
         if ($validator->fails()) {
@@ -54,6 +55,7 @@ class CompanyController extends Controller
         $company->whatsapp_no = $request->whatsapp_no;
         $company->trn_no = $request->trn_no;
         $company->website = $request->website;
+        $company->invoice_footer_note = $request->invoice_footer_note;
 
         // Handle the image upload
            if ($request->hasFile('logo')) {
