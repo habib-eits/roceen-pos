@@ -141,7 +141,7 @@
                 لا يوجد استرجاع أو استبدال لأي منتج متضرر نتيجة سوء الاستخدام.
                 جميع الأسعار تشمل ضريبة القيمة المضافة.
             </div>
-            <strong>{{ $company->invoice_footer_note ?? '' }}</strong>
+            <strong>{!! $company->invoice_footer_note ?? '' !!}</strong>
         </div>
 
     </div>

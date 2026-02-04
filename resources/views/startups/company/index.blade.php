@@ -3,6 +3,8 @@
 
 @section('content')
     <link href="https://cdnjs.cloudflare.com/ajax/libs/lightbox2/2.11.3/css/lightbox.min.css" rel="stylesheet">
+    <!-- Summernote CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/summernote@0.8.18/dist/summernote-lite.min.css" rel="stylesheet">
 
 
     <div class="main-content">
@@ -64,9 +66,9 @@
                                         @endif
                                     </div>
                                     
-                                    <div class="col-4 mb-3">
+                                    <div class="col-12 mb-3">
                                         <label class="form-label">Invoice Footer Text</label>
-                                        <textarea type="text" name="invoice_footer_note" class="form-control" placeholder="Enter Invoice Footer Text">{{ $company->invoice_footer_note }}</textarea>
+                                        <textarea id="summernote" name="invoice_footer_note" class="form-control" placeholder="Enter Invoice Footer Text">{{ $company->invoice_footer_note }}</textarea>
                                     </div>
                                 
                                 </div>    
@@ -89,8 +91,23 @@
     </div>
 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/lightbox2/2.11.3/js/lightbox.min.js"></script>
+    <!-- Summernote JS -->
+    <script src="https://cdn.jsdelivr.net/npm/summernote@0.8.18/dist/summernote-lite.min.js"></script>
 
     <script>
+        $(document).ready(function() {
+            $('#summernote').summernote({
+                placeholder: 'Enter Invoice Footer Text',
+                tabsize: 2,
+                height: 200,
+                toolbar: [
+                    ['style', ['style']],
+                    ['font', ['bold', 'underline', 'italic']],
+                    ['para', ['ul', 'ol', 'paragraph']],
+                ]
+            });
+        });
+
         $('#company-store').on('submit', function(e) {
             e.preventDefault();
 
@@ -98,6 +115,10 @@
             if (!confirm('Are you sure you want to update the Company Information?')) {
                 return; // Cancel the update if the user clicks "Cancel"
             }
+
+            // Sync Summernote content to textarea before creating FormData
+            var footerNoteContent = $('#summernote').summernote('code');
+            $('#summernote').val(footerNoteContent);
 
             var submit_btn = $('#submit-company-store');
             let createformData = new FormData(this);

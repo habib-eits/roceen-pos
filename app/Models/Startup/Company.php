@@ -19,5 +19,6 @@ class Company extends Model
         'trn_no',
         'website',
         'logo',
+        'invoice_footer_note',
     ];
 }
